@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Monthly Budget Analysis</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <center>
+
+<form class="budget-form" onsubmit="event.preventDefault(); analyzeBudget();">
+    <h2>Monthly Budget Analysis</h2>
+
+    <label>Monthly Budget (₹)</label>
+    <input type="number" id="budget" required><br></br>
+
+    <label>Food Expense (₹)</label>
+    <input type="number" id="food" required><br></br>
+
+    <label>Rent Expense (₹)</label>
+    <input type="number" id="rent" required><br></br>
+
+    <label>Transport Expense (₹)</label>
+    <input type="number" id="transport" required><br></br>
+
+    <label>Other Expense (₹)</label>
+    <input type="number" id="other" required><br></br>
+
+    <button type="submit">Analyze Budget</button>
+
+    <div id="output" class="output"></div>
+</form>
+
+<script src="script.js"></script>
+</center>
+</body>
+
+</html>
+
+function analyzeBudget() {
+
+    let budget = Number(document.getElementById("budget").value);
+    let food = Number(document.getElementById("food").value);
+    let rent = Number(document.getElementById("rent").value);
+    let transport = Number(document.getElementById("transport").value);
+    let other = Number(document.getElementById("other").value);
+
+    let totalExpenses = food + rent + transport + other;
+    let remaining = budget - totalExpenses;
+
+    let output = document.getElementById("output");
+
+    if (totalExpenses <= budget) {
+        output.className = "output safe";
+        output.innerHTML =
+            "Total Expenses : ₹" + totalExpenses + "<br>" +
+            "Remaining Amount : ₹" + remaining + "<br>" +
+            "Status : Budget is under control ✅";
+    } else {
+        output.className = "output exceeded";
+        output.innerHTML =
+            "Total Expenses : ₹" + totalExpenses + "<br>" +
+            "Exceeded Amount : ₹" + Math.abs(remaining) + "<br>" +
+            "Status : Budget Exceeded ❌";
+
+        alert("⚠️ Budget Exceeded! Please control your expenses.");
+    }
+}
+body {
+    margin: 0;
+    height: 100vh;
+    font-family: Arial, sans-serif;
+    background:url("money.jpg");
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.budget-form {
+    background: white;
+    width: 420px;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+label {
+    font-weight: bold;
+    margin-top: 10px;
+    display: block;
+}
+
+input {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+    border-radius: 6px;
+    border: 1px solid #a13b3b;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 15px;
+    background: #0072ff;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #005ed6;
+}
+
+.output {
+    margin-top: 15px;
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.safe {
+    background: #e8f5e9;
+    color: #1b5e20;
+}
+
+.exceeded {
+    background: #ffebee;
+    color: #b71c1c;
+}
+
+
+
